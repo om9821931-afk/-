@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#07100c"
+    >
+
+    <title>CODE MAFIA — Messenger</title>
+
+    <link
+        rel="stylesheet"
+        href="./chat.css"
+    >
+</head>
+
+<body>
+
+    <div class="app" id="app">
+
+        <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <!-- HEADER -->
+
+            <header class="sidebar-header">
+
+                <div class="brand">
+
+                    <div class="brand-logo">
+                        &lt;/&gt;
+                    </div>
+
+                    <div class="brand-info">
+
+                        <h1>
+                            CODE <span>MAFIA</span>
+                        </h1>
+
+                        <p>
+                            PRIVATE MESSENGER
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="header-menu">
+
+                    <button
+                        type="button"
+                        id="newChatButton"
+                        class="header-icon"
+                        title="محادثة جديدة"
+                    >
+                        ✎
+                    </button>
+
+                    <button
+                        type="button"
+                        id="sidebarMenuButton"
+                        class="header-icon"
+                        title="القائمة"
+                    >
+                        ⋮
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- SEARCH -->
+
+            <div class="search-area">
+
+                <div class="search-box">
+
+                    <span class="search-icon">
+                        ⌕
+                    </span>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="بحث عن شخص أو مجموعة..."
+                        autocomplete="off"
+                    >
+
+                    <button
+                        type="button"
+                        id="clearSearchButton"
+                        class="clear-search hidden"
+                    >
+                        ×
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 PEOPLE / FRIENDS
+            ================================================== -->
+
+            <div class="people-shortcuts">
+
+                <button
+                    type="button"
+                    id="peopleButton"
+                    class="people-button"
+                >
+
+                    <span class="people-button-icon">
+                        👥
+                    </span>
+
+                    <span class="people-button-text">
+
+                        <strong>
+                            الأشخاص
+                        </strong>
+
+                        <small>
+                            ابحث عن أشخاص على CODE MAFIA
+                        </small>
+
+                    </span>
+
+                    <span class="people-button-arrow">
+                        ‹
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    id="friendRequestsButton"
+                    class="friend-requests-button"
+                >
+
+                    <span class="friend-request-icon">
+                        🤝
+                    </span>
+
+                    <span class="friend-request-text">
+
+                        <strong>
+                            طلبات الصداقة
+                        </strong>
+
+                        <small>
+                            الطلبات الواردة
+                        </small>
+
+                    </span>
+
+                    <span
+                        id="friendRequestsCount"
+                        class="friend-requests-count hidden"
+                    >
+                        0
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <!-- FILTERS -->
+
+            <div class="chat-filters">
+
+                <button
+                    type="button"
+                    class="filter active"
+                    data-filter="all"
+                >
+                    الكل
+                </button>
+
+                <button
+                    type="button"
+                    class="filter"
+                    data-filter="unread"
+                >
+                    غير مقروءة
+                </button>
+
+                <button
+                    type="button"
+                    class="filter"
+                    data-filter="groups"
+                >
+                    المجموعات
+                </button>
+
+            </div>
+
+
+            <!-- CHAT LIST -->
+
+            <div
+                class="chat-list"
+                id="chatList"
+            >
+
+                <div
+                    class="empty-chats"
+                    id="emptyChats"
+                >
+
+                    <div class="empty-chat-icon">
+                        💬
+                    </div>
+
+                    <h3>
+                        لا توجد محادثات
+                    </h3>
+
+                    <p>
+                        ابدأ محادثة جديدة مع أحد أصدقائك
+                    </p>
+
+                    <button
+                        type="button"
+                        id="startChatButton"
+                    >
+                        + بدء محادثة
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROFILE -->
+
+            <footer class="sidebar-footer">
+
+                <button
+                    type="button"
+                    id="profileButton"
+                    class="current-user"
+                >
+
+                    <div class="avatar-wrap">
+
+                        <img
+                            id="profileImage"
+                            src="https://ui-avatars.com/api/?name=User&background=00ff88&color=031108"
+                            alt="Profile"
+                        >
+
+                        <span
+                            class="status-dot"
+                            id="myStatusDot"
+                        ></span>
+
+                    </div>
+
+                    <div class="current-user-info">
+
+                        <strong id="profileName">
+                            User
+                        </strong>
+
+                        <small id="profileEmail">
+                            جاري التحميل...
+                        </small>
+
+                    </div>
+
+                    <span class="profile-more">
+                        ⋮
+                    </span>
+
+                </button>
+
+            </footer>
+
+        </aside>
+
+
+        <!-- =================================================
+             MAIN CHAT
+        ================================================== -->
+
+        <main
+            class="chat-area"
+            id="chatArea"
+        >
+
+            <!-- EMPTY -->
+
+            <section
+                class="chat-empty-state"
+                id="chatEmptyState"
+            >
+
+                <div class="empty-logo">
+                    &lt;/&gt;
+                </div>
+
+                <h2>
+                    CODE <span>MAFIA</span>
+                </h2>
+
+                <p>
+                    اختر محادثة للبدء
+                </p>
+
+                <small>
+                    رسائلك الخاصة محمية ومتصلة في الوقت الحقيقي.
+                </small>
+
+            </section>
+
+
+            <!-- ACTIVE CHAT -->
+
+            <section
+                class="active-chat hidden"
+                id="activeChat"
+            >
+
+                <header class="chat-header">
+
+                    <div class="chat-header-user">
+
+                        <button
+                            type="button"
+                            id="backToChatsButton"
+                            class="mobile-back-button"
+                            title="رجوع"
+                        >
+                            ←
+                        </button>
+
+                        <div class="chat-avatar-wrap">
+
+                            <img
+                                id="chatAvatar"
+                                src="https://ui-avatars.com/api/?name=User&background=00ff88&color=031108"
+                                alt="User"
+                            >
+
+                            <span
+                                id="chatOnlineDot"
+                                class="status-dot"
+                            ></span>
+
+                        </div>
+
+                        <div class="chat-user-info">
+
+                            <h2 id="chatTitle">
+                                اسم المستخدم
+                            </h2>
+
+                            <p id="chatStatus">
+                                متصل الآن
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chat-header-actions">
+
+                        <button
+                            type="button"
+                            id="chatSearchButton"
+                            class="chat-action"
+                            title="بحث في المحادثة"
+                        >
+                            ⌕
+                        </button>
+
+                        <button
+                            type="button"
+                            id="audioCallButton"
+                            class="chat-action"
+                            title="مكالمة صوتية"
+                        >
+                            📞
+                        </button>
+
+                        <button
+                            type="button"
+                            id="videoCallButton"
+                            class="chat-action"
+                            title="مكالمة فيديو"
+                        >
+                            📹
+                        </button>
+
+                        <button
+                            type="button"
+                            id="chatMenuButton"
+                            class="chat-action"
+                            title="المزيد"
+                        >
+                            ⋮
+                        </button>
+
+                    </div>
+
+                </header>
+
+
+                <!-- CHAT SEARCH -->
+
+                <div
+                    class="chat-search hidden"
+                    id="chatSearch"
+                >
+
+                    <div class="chat-search-box">
+
+                        <span>
+                            ⌕
+                        </span>
+
+                        <input
+                            type="search"
+                            id="chatSearchInput"
+                            placeholder="بحث داخل المحادثة..."
+                        >
+
+                        <button
+                            type="button"
+                            id="closeChatSearch"
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MESSAGES -->
+
+                <div
+                    class="messages"
+                    id="messages"
+                >
+
+                    <div class="message-date">
+                        اليوم
+                    </div>
+
+                    <div
+                        class="chat-welcome"
+                        id="chatWelcome"
+                    >
+
+                        <div class="chat-welcome-avatar">
+                            &lt;/&gt;
+                        </div>
+
+                        <h3>
+                            محادثة خاصة
+                        </h3>
+
+                        <p>
+                            ابدأ بإرسال أول رسالة.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TYPING -->
+
+                <div
+                    class="typing-indicator hidden"
+                    id="typingIndicator"
+                >
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                    <label>
+                        جاري الكتابة...
+                    </label>
+
+                </div>
+
+
+                <!-- IMAGE PREVIEW -->
+
+                <div
+                    class="attachment-preview hidden"
+                    id="attachmentPreview"
+                >
+
+                    <div class="preview-content">
+
+                        <img
+                            id="previewImage"
+                            src=""
+                            alt="Preview"
+                        >
+
+                        <div class="preview-info">
+
+                            <strong>
+                                صورة مرفقة
+                            </strong>
+
+                            <small id="previewFileName">
+                                image
+                            </small>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            id="cancelAttachment"
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- COMPOSER -->
+
+                <footer class="composer">
+
+                    <div class="composer-actions">
+
+                        <button
+                            type="button"
+                            id="attachmentButton"
+                            class="composer-button"
+                            title="إرفاق"
+                        >
+                            ＋
+                        </button>
+
+                        <div
+                            class="attachment-menu hidden"
+                            id="attachmentMenu"
+                        >
+
+                            <button
+                                type="button"
+                                id="imageButton"
+                            >
+                                <span>🖼️</span>
+                                صورة
+                            </button>
+
+                            <button
+                                type="button"
+                                id="cameraButton"
+                            >
+                                <span>📷</span>
+                                الكاميرا
+                            </button>
+
+                        </div>
+
+                        <input
+                            type="file"
+                            id="imageInput"
+                            accept="image/*"
+                            hidden
+                        >
+
+                    </div>
+
+
+                    <!-- EMOJI -->
+
+                    <div class="emoji-container">
+
+                        <button
+                            type="button"
+                            id="emojiButton"
+                            class="composer-button"
+                            title="الإيموجي"
+                        >
+                            😊
+                        </button>
+
+                        <div
+                            class="emoji-picker hidden"
+                            id="emojiPicker"
+                        >
+
+                            <div class="emoji-header">
+
+                                <strong>
+                                    الإيموجي
+                                </strong>
+
+                                <button
+                                    type="button"
+                                    id="closeEmojiButton"
+                                >
+                                    ×
+                                </button>
+
+                            </div>
+
+                            <div
+                                class="emoji-categories"
+                                id="emojiCategories"
+                            >
+
+                                <button
+                                    type="button"
+                                    data-category="smileys"
+                                    class="emoji-category active"
+                                >
+                                    😀
+                                </button>
+
+                                <button
+                                    type="button"
+                                    data-category="people"
+                                    class="emoji-category"
+                                >
+                                    👋
+                                </button>
+
+                                <button
+                                    type="button"
+                                    data-category="animals"
+                                    class="emoji-category"
+                                >
+                                    🐶
+                                </button>
+
+                                <button
+                                    type="button"
+                                    data-category="food"
+                                    class="emoji-category"
+                                >
+                                    🍕
+                                </button>
+
+                                <button
+                                    type="button"
+                                    data-category="activities"
+                                    class="emoji-category"
+                                >
+                                    ⚽
+                                </button>
+
+                                <button
+                                    type="button"
+                                    data-category="objects"
+                                    class="emoji-category"
+                                >
+                                    💡
+                                </button>
+
+                                <button
+                                    type="button"
+                                    data-category="symbols"
+                                    class="emoji-category"
+                                >
+                                    ❤️
+                                </button>
+
+                            </div>
+
+                            <div
+                                class="emoji-grid"
+                                id="emojiGrid"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TEXT -->
+
+                    <div class="message-input-container">
+
+                        <textarea
+                            id="messageInput"
+                            rows="1"
+                            maxlength="4000"
+                            placeholder="اكتب رسالة..."
+                            autocomplete="off"
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- VOICE -->
+
+                    <button
+                        type="button"
+                        id="voiceButton"
+                        class="composer-button voice-button"
+                        title="رسالة صوتية"
+                    >
+                        🎙️
+                    </button>
+
+
+                    <!-- SEND -->
+
+                    <button
+                        type="button"
+                        id="sendButton"
+                        class="send-button"
+                        title="إرسال"
+                    >
+                        <span>
+                            ➤
+                        </span>
+                    </button>
+
+                </footer>
+
+            </section>
+
+        </main>
+
+
+        <!-- =================================================
+             PEOPLE MODAL
+        ================================================== -->
+
+        <div
+            class="modal hidden"
+            id="peopleModal"
+        >
+
+            <div class="modal-box people-box">
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="closePeopleModal"
+                >
+                    ×
+                </button>
+
+                <div class="modal-icon">
+                    👥
+                </div>
+
+                <h2>
+                    الأشخاص
+                </h2>
+
+                <p>
+                    الأشخاص الموجودون على CODE MAFIA
+                </p>
+
+
+                <div class="people-search">
+
+                    <span>
+                        ⌕
+                    </span>
+
+                    <input
+                        type="search"
+                        id="peopleSearchInput"
+                        placeholder="ابحث عن شخص..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <div
+                    class="people-tabs"
+                    id="peopleTabs"
+                >
+
+                    <button
+                        type="button"
+                        class="people-tab active"
+                        data-people-tab="all"
+                    >
+                        كل الأشخاص
+                    </button>
+
+                    <button
+                        type="button"
+                        class="people-tab"
+                        data-people-tab="friends"
+                    >
+                        أصدقائي
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="people-list"
+                    id="peopleList"
+                >
+
+                    <div class="people-loading">
+
+                        <div class="loading-spinner"></div>
+
+                        <p>
+                            جاري تحميل الأشخاص...
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             FRIEND REQUESTS MODAL
+        ================================================== -->
+
+        <div
+            class="modal hidden"
+            id="friendRequestsModal"
+        >
+
+            <div class="modal-box friend-requests-box">
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="closeFriendRequestsModal"
+                >
+                    ×
+                </button>
+
+                <div class="modal-icon">
+                    🤝
+                </div>
+
+                <h2>
+                    طلبات الصداقة
+                </h2>
+
+                <p>
+                    الأشخاص الذين يريدون التواصل معك
+                </p>
+
+
+                <div
+                    class="friend-requests-list"
+                    id="friendRequestsList"
+                >
+
+                    <div class="requests-empty">
+
+                        <div>
+                            🤝
+                        </div>
+
+                        <h3>
+                            لا توجد طلبات
+                        </h3>
+
+                        <p>
+                            عندما يرسل لك أحد طلب صداقة سيظهر هنا.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             NEW CHAT MODAL
+        ================================================== -->
+
+        <div
+            class="modal hidden"
+            id="newChatModal"
+        >
+
+            <div class="modal-box new-chat-box">
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="closeNewChatModal"
+                >
+                    ×
+                </button>
+
+                <div class="modal-icon">
+                    💬
+                </div>
+
+                <h2>
+                    محادثة جديدة
+                </h2>
+
+                <p>
+                    ابحث عن شخص لبدء محادثة خاصة.
+                </p>
+
+                <label>
+                    البريد الإلكتروني
+                </label>
+
+                <input
+                    type="email"
+                    id="newChatEmail"
+                    placeholder="example@gmail.com"
+                    autocomplete="off"
+                >
+
+                <div
+                    class="user-search-result hidden"
+                    id="userSearchResult"
+                >
+
+                    <img
+                        id="resultAvatar"
+                        src=""
+                        alt=""
+                    >
+
+                    <div>
+
+                        <strong id="resultName">
+                            User
+                        </strong>
+
+                        <small id="resultEmail">
+                            email
+                        </small>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="startPrivateChatButton"
+                    >
+                        فتح
+                    </button>
+
+                </div>
+
+                <p
+                    class="modal-message"
+                    id="newChatMessage"
+                ></p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             GROUP MODAL
+        ================================================== -->
+
+        <div
+            class="modal hidden"
+            id="groupModal"
+        >
+
+            <div class="modal-box group-box">
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="closeGroupModal"
+                >
+                    ×
+                </button>
+
+                <div class="modal-icon">
+                    👥
+                </div>
+
+                <h2>
+                    إنشاء مجموعة
+                </h2>
+
+                <p>
+                    أنشئ مجموعة وأضف أصدقاءك.
+                </p>
+
+                <label>
+                    اسم المجموعة
+                </label>
+
+                <input
+                    type="text"
+                    id="groupNameInput"
+                    placeholder="مثلاً: CODE MAFIA TEAM"
+                    maxlength="50"
+                >
+
+                <label>
+                    إضافة أعضاء
+                </label>
+
+                <input
+                    type="email"
+                    id="groupMemberInput"
+                    placeholder="البريد الإلكتروني للعضو"
+                    autocomplete="off"
+                >
+
+                <button
+                    type="button"
+                    id="addGroupMemberButton"
+                    class="secondary-button"
+                >
+                    + إضافة عضو
+                </button>
+
+                <div
+                    class="selected-members"
+                    id="selectedMembers"
+                ></div>
+
+                <button
+                    type="button"
+                    id="createGroupButton"
+                    class="primary-action-button"
+                >
+                    إنشاء المجموعة
+                </button>
+
+                <p
+                    class="modal-message"
+                    id="groupMessage"
+                ></p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             PROFILE MODAL
+        ================================================== -->
+
+        <div
+            class="modal hidden"
+            id="profileModal"
+        >
+
+            <div class="modal-box profile-box">
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="closeProfileModal"
+                >
+                    ×
+                </button>
+
+                <div class="profile-editor">
+
+                    <div class="editable-avatar">
+
+                        <img
+                            id="modalProfileImage"
+                            src="https://ui-avatars.com/api/?name=User&background=00ff88&color=031108"
+                            alt="Profile"
+                        >
+
+                        <label
+                            for="profileImageInput"
+                            class="change-photo"
+                        >
+                            📷
+                        </label>
+
+                        <input
+                            type="file"
+                            id="profileImageInput"
+                            accept="image/*"
+                            hidden
+                        >
+
+                    </div>
+
+                    <h2>
+                        الملف الشخصي
+                    </h2>
+
+                    <p>
+                        عدّل بياناتك واحفظها في حسابك.
+                    </p>
+
+                </div>
+
+                <label>
+                    الاسم
+                </label>
+
+                <input
+                    type="text"
+                    id="newNameInput"
+                    placeholder="اكتب اسمك"
+                    maxlength="40"
+                >
+
+                <label>
+                    الحالة
+                </label>
+
+                <input
+                    type="text"
+                    id="profileBioInput"
+                    placeholder="مثلاً: متاح للدردشة"
+                    maxlength="100"
+                >
+
+                <button
+                    type="button"
+                    id="saveProfileButton"
+                    class="primary-action-button"
+                >
+                    حفظ التغييرات
+                </button>
+
+                <button
+                    type="button"
+                    id="logoutButton"
+                    class="logout-button"
+                >
+                    تسجيل الخروج
+                </button>
+
+                <p
+                    class="modal-message"
+                    id="profileMessage"
+                ></p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             CALL MODAL
+        ================================================== -->
+
+        <div
+            class="call-modal hidden"
+            id="callModal"
+        >
+
+            <div class="call-screen">
+
+                <div class="call-background"></div>
+
+                <div class="call-user">
+
+                    <div class="call-avatar">
+
+                        <img
+                            id="callAvatar"
+                            src="https://ui-avatars.com/api/?name=User&background=00ff88&color=031108"
+                            alt="User"
+                        >
+
+                    </div>
+
+                    <h2 id="callUserName">
+                        User
+                    </h2>
+
+                    <p id="callStatusText">
+                        جاري الاتصال...
+                    </p>
+
+                    <span
+                        id="callTimer"
+                        class="call-timer hidden"
+                    >
+                        00:00
+                    </span>
+
+                </div>
+
+                <video
+                    id="remoteVideo"
+                    class="remote-video"
+                    autoplay
+                    playsinline
+                ></video>
+
+                <video
+                    id="localVideo"
+                    class="local-video"
+                    autoplay
+                    muted
+                    playsinline
+                ></video>
+
+                <div class="call-actions">
+
+                    <button
+                        type="button"
+                        id="muteCallButton"
+                        class="call-control"
+                        title="كتم الميكروفون"
+                    >
+                        🎙️
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cameraCallButton"
+                        class="call-control"
+                        title="الكاميرا"
+                    >
+                        📹
+                    </button>
+
+                    <button
+                        type="button"
+                        id="speakerCallButton"
+                        class="call-control"
+                        title="السماعة"
+                    >
+                        🔊
+                    </button>
+
+                    <button
+                        type="button"
+                        id="endCallButton"
+                        class="call-control end-call"
+                        title="إنهاء المكالمة"
+                    >
+                        📞
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             INCOMING CALL
+        ================================================== -->
+
+        <div
+            class="incoming-call hidden"
+            id="incomingCall"
+        >
+
+            <div class="incoming-call-box">
+
+                <div class="incoming-avatar">
+
+                    <img
+                        id="incomingCallAvatar"
+                        src=""
+                        alt=""
+                    >
+
+                </div>
+
+                <h2 id="incomingCallName">
+                    User
+                </h2>
+
+                <p id="incomingCallType">
+                    مكالمة واردة
+                </p>
+
+                <div class="incoming-actions">
+
+                    <button
+                        type="button"
+                        id="rejectCallButton"
+                        class="reject-call"
+                    >
+                        ✕
+                    </button>
+
+                    <button
+                        type="button"
+                        id="acceptCallButton"
+                        class="accept-call"
+                    >
+                        📞
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             CONTEXT MENU
+        ================================================== -->
+
+        <div
+            class="context-menu hidden"
+            id="contextMenu"
+        >
+
+            <button
+                type="button"
+                id="contextInfo"
+            >
+                ℹ️ معلومات
+            </button>
+
+            <button
+                type="button"
+                id="contextPin"
+            >
+                📌 تثبيت
+            </button>
+
+            <button
+                type="button"
+                id="contextMute"
+            >
+                🔕 كتم الإشعارات
+            </button>
+
+            <button
+                type="button"
+                id="contextDelete"
+                class="danger"
+            >
+                🗑️ حذف المحادثة
+            </button>
+
+        </div>
+
+
+        <!-- =================================================
+             TOAST
+        ================================================== -->
+
+        <div
+            class="toast hidden"
+            id="toast"
+        >
+
+            <span id="toastIcon">
+                ✓
+            </span>
+
+            <span id="toastText">
+                تم بنجاح
+            </span>
+
+        </div>
+
+
+        <!-- AUDIO -->
+
+        <audio
+            id="audioPlayer"
+            preload="metadata"
+        ></audio>
+
+
+        <!-- SCRIPT -->
+
+        <script
+            type="module"
+            src="./chat.js"
+        ></script>
+
+    </div>
+
+</body>
+
+</html>

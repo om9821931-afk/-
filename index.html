@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CODE MAFIA</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<main class="container">
+
+    <!-- BRAND -->
+    <div class="brand">
+
+        <div class="logo">
+            &lt;/&gt;
+        </div>
+
+        <h1>
+            CODE <span>MAFIA</span>
+        </h1>
+
+        <p>PRIVATE MESSENGER</p>
+
+    </div>
+
+
+    <!-- AUTH -->
+    <section class="card" id="authCard">
+
+        <h2 id="formTitle">
+            Create your account
+        </h2>
+
+        <p class="subtitle" id="formSubtitle">
+            Create an account to join CODE MAFIA.
+        </p>
+
+
+        <!-- NAME -->
+        <div class="input-group" id="nameGroup">
+
+            <label for="nameInput">
+                YOUR NAME
+            </label>
+
+            <input
+                id="nameInput"
+                type="text"
+                placeholder="Enter your name"
+                autocomplete="name"
+            >
+
+            <small id="nameError"></small>
+
+        </div>
+
+
+        <!-- EMAIL -->
+        <div class="input-group">
+
+            <label for="emailInput">
+                EMAIL ADDRESS
+            </label>
+
+            <input
+                id="emailInput"
+                type="email"
+                placeholder="example@gmail.com"
+                autocomplete="email"
+            >
+
+            <small id="emailError"></small>
+
+        </div>
+
+
+        <!-- PASSWORD -->
+        <div class="input-group">
+
+            <label for="passwordInput">
+                PASSWORD
+            </label>
+
+            <div class="password-box">
+
+                <input
+                    id="passwordInput"
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                >
+
+                <button
+                    type="button"
+                    id="togglePassword"
+                    aria-label="Show password"
+                >
+                    👁
+                </button>
+
+            </div>
+
+            <small id="passwordError"></small>
+
+        </div>
+
+
+        <!-- MAIN BUTTON -->
+        <button
+            type="button"
+            class="primary-button"
+            id="mainButton"
+        >
+            Create Account
+            <span>→</span>
+        </button>
+
+
+        <!-- GOOGLE -->
+        <div class="google-login">
+
+            <button
+                type="button"
+                id="googleButton"
+            >
+                <span>G</span>
+                Continue with Google
+            </button>
+
+        </div>
+
+
+        <!-- SWITCH -->
+        <button
+            type="button"
+            class="switch-button"
+            id="switchButton"
+        >
+            Already have an account?
+            <b>Login</b>
+        </button>
+
+
+        <p
+            class="message"
+            id="message"
+        ></p>
+
+    </section>
+
+
+    <!-- VERIFICATION -->
+    <section
+        class="card hidden"
+        id="verificationCard"
+    >
+
+        <div class="verification-icon">
+            ✉
+        </div>
+
+        <h2>
+            Verify your email
+        </h2>
+
+        <p class="subtitle">
+            We sent a verification link to:
+        </p>
+
+        <strong id="verificationEmail"></strong>
+
+        <p class="verify-text">
+            Open your email and click the verification link.
+            Then return here and press the button.
+        </p>
+
+        <button
+            type="button"
+            class="primary-button"
+            id="checkVerification"
+        >
+            I've verified my email
+            <span>✓</span>
+        </button>
+
+        <button
+            type="button"
+            class="switch-button"
+            id="backButton"
+        >
+            Use another account
+        </button>
+
+        <p
+            class="message"
+            id="verificationMessage"
+        ></p>
+
+    </section>
+
+
+    <!-- WELCOME -->
+    <section
+        class="card hidden"
+        id="welcomeCard"
+    >
+
+        <div class="verification-icon">
+            ✓
+        </div>
+
+        <h2>
+            Welcome to CODE MAFIA
+        </h2>
+
+        <p
+            class="subtitle"
+            id="welcomeText"
+        ></p>
+
+        <button
+            type="button"
+            class="primary-button"
+            id="enterButton"
+        >
+            Enter Messenger
+            <span>→</span>
+        </button>
+
+    </section>
+
+
+    <footer>
+        CODE MAFIA © 2026
+    </footer>
+
+</main>
+
+
+<script
+    type="module"
+    src="./app.js"
+></script>
+
+</body>
+</html>
